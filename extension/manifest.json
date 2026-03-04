@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Zoom Recording Downloader",
+  "version": "1.0.0",
+  "description": "Detects and downloads Zoom recording clip.mp4 files from zoom.us pages",
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.zoom.us/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.zoom.us/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

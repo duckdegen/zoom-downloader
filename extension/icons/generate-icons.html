@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+<h2>Icon Generator - Right-click each canvas and "Save image as" to get your PNG icons</h2>
+<p>Save them as icon-16.png, icon-32.png, icon-48.png, icon-128.png respectively.</p>
+<div id="canvases"></div>
+<script>
+const sizes = [16, 32, 48, 128];
+sizes.forEach(size => {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Background circle
+  ctx.fillStyle = '#2D8CFF';
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Down arrow
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#FFFFFF';
+  const s = size / 16; // scale factor
+  ctx.lineWidth = s * 2;
+  ctx.beginPath();
+  ctx.moveTo(size/2, size * 0.25);
+  ctx.lineTo(size/2, size * 0.6);
+  ctx.stroke();
+  // Arrow head
+  ctx.beginPath();
+  ctx.moveTo(size * 0.3, size * 0.5);
+  ctx.lineTo(size/2, size * 0.7);
+  ctx.lineTo(size * 0.7, size * 0.5);
+  ctx.fill();
+  // Base line
+  ctx.beginPath();
+  ctx.moveTo(size * 0.25, size * 0.78);
+  ctx.lineTo(size * 0.75, size * 0.78);
+  ctx.stroke();
+
+  const label = document.createElement('div');
+  label.style.marginBottom = '10px';
+  label.innerHTML = `<strong>${size}x${size}</strong><br>`;
+  label.appendChild(canvas);
+  document.getElementById('canvases').appendChild(label);
+});
+</script>
+</body>
+</html>
